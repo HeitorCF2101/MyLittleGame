@@ -4,7 +4,6 @@
 
 using namespace std;
 
-// Character class to hold character properties and methods
 class Character{
     public:
         string name;
@@ -41,7 +40,7 @@ class Character{
             name = characterName;
             sprite = characterSprite;
             health = characterHealth;
-            
+
         }
 
         // Method to render character with its current health
@@ -54,10 +53,10 @@ class Character{
         bool isAlive() const {
             return health > 0;
         }
-        
+
         //Method to heal the character if he chooses to do it
         void heal(){
-            cout << "\n" << name << " decided to heal itself and recieve +10 health\n"; 
+            cout << "\n" << name << " decided to heal itself and recieve +10 health\n";
             health += 10;
         }
 
