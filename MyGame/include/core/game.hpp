@@ -3,6 +3,8 @@
 #include <iostream>
 #include <string>
 
+#include "third_party/json.hpp"
+
 #include "types/character.hpp"
 #include "types/attack.hpp"
 
