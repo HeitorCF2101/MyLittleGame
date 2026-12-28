@@ -9,9 +9,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(GAME_SOURCES
 	${PROJECT_SOURCE_DIR}/main.cpp
 
-    ${PROJECT_SOURCE_DIR}/src/core/game.cpp
+    ${PROJECT_SOURCE_DIR}/src/types/character.cpp
 
-	${PROJECT_SOURCE_DIR}/src/types/character.cpp
+    ${PROJECT_SOURCE_DIR}/src/core/game.cpp
 )
 
 set(GAME_HEADERS
