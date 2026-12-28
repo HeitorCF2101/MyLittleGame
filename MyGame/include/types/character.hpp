@@ -13,6 +13,8 @@ class Character {
         int health;
 
         Character(const std::string &characterName, const std::string &characterSprite, int characterHealth);
+        Character() = default;
+
         ~Character() = default;
         
         void renderCharacter();
