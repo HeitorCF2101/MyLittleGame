@@ -1,0 +1,15 @@
+{
+    "player1": {
+        "name": "Player 1",
+        "sprite": "(o-o)",
+        "health": 100
+        
+    },
+
+    "player2": {
+        "name": "Player 2",
+        "sprite": "(*-*)",
+        "health": 100
+        
+    }
+}

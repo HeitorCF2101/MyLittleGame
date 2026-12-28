@@ -12,15 +12,20 @@ set(GAME_SOURCES
     ${PROJECT_SOURCE_DIR}/src/types/character.cpp
 
     ${PROJECT_SOURCE_DIR}/src/core/game.cpp
+    ${PROJECT_SOURCE_DIR}/src/core/file_handler.cpp
 )
 
 set(GAME_HEADERS
     ${PROJECT_SOURCE_DIR}/include/core/game.hpp
+    ${PROJECT_SOURCE_DIR}/include/core/file_handler.hpp
 
 	${PROJECT_SOURCE_DIR}/include/types/attack.hpp
 	${PROJECT_SOURCE_DIR}/include/types/character.hpp
 )
 
-add_executable(MyGame ${GAME_SOURCES} ${GAME_HEADERS})
+add_executable(MyGame 
+    ${GAME_SOURCES}
+    ${GAME_HEADERS}
+)
 
 target_include_directories(MyGame PRIVATE "${PROJECT_SOURCE_DIR}/include")

@@ -1,0 +1,32 @@
+{
+    "Sword swing": {
+        "name": "Punch",
+        "damage": 10,
+        "accuracy": 80
+    },
+    "Kick": {
+        "name": "Kick",
+        "damage": 5,
+        "accuracy": 95
+    },
+    "Spear thrust": {
+        "name": "Spear Thrust",
+        "damage": 20,
+        "accuracy": 70
+    },
+    "Fireball": {
+        "name": "Fireball",
+        "damage": 30,
+        "accuracy": 60
+    },
+    "Ice shard": {
+        "name": "Ice Shard",
+        "damage": 25,
+        "accuracy": 75
+    },
+    "Lightning bolt": {
+        "name": "Lightning Bolt",
+        "damage": 35,
+        "accuracy": 65  
+    }
+}

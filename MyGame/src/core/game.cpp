@@ -2,15 +2,14 @@
 
 #include "types/character.hpp"
 
-Game::Game() : player1("Player 1", "(o_o)", 100), player2("Player 2", "(*_*)", 100) {
-}
-
 void Game::startGame() {
+    isRunning = true;
     std::cout << "Welcome to the Turn-Based Combat Game!" << std::endl;
     displayMenu();
 }
 
 void Game::displayMenu() {
+    system("clear"); // Clear the console screen (works on Unix-like systems)
     std::cout << "1. Start Game" << std::endl;
     std::cout << "2. Exit" << std::endl;
 
@@ -19,7 +18,7 @@ void Game::displayMenu() {
 
     switch (choice) {
         case 1:
-            handlePlayerTurn(player1, player2);
+            std::cout << "Starting the game..." << std::endl;
             break;
         case 2:
             std::cout << "Exiting the game." << std::endl;
@@ -41,12 +40,10 @@ void Game::handlePlayerTurn(Character &attacker, Character &defender) {
     displayCharacterStats(defender);
 
     std::cout << attacker.name << "'s turn. Choose an attack:" << std::endl;
+
     // For simplicity, we will use a single attack for now
     Attack basicAttack("Basic Attack", 10);
     attacker.attack(defender, basicAttack);
-
-    // Switch turns
-    handlePlayerTurn(defender, attacker);
 }
 
 void Game::displayCharacterStats(const Character &character) {
