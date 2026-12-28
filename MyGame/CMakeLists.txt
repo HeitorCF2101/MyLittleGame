@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 4.1.0)
+
+project(MyGame LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(GAME_SOURCES
+	${PROJECT_SOURCE_DIR}/main.cpp
+
+    ${PROJECT_SOURCE_DIR}/src/core/game.cpp
+
+	${PROJECT_SOURCE_DIR}/src/types/character.cpp
+)
+
+set(GAME_HEADERS
+    ${PROJECT_SOURCE_DIR}/include/core/game.hpp
+
+	${PROJECT_SOURCE_DIR}/include/types/attack.hpp
+	${PROJECT_SOURCE_DIR}/include/types/character.hpp
+)
+
+add_executable(MyGame ${GAME_SOURCES} ${GAME_HEADERS})
+
+target_include_directories(MyGame PRIVATE "${PROJECT_SOURCE_DIR}/include")
