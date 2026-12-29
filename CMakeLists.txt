@@ -9,6 +9,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(GAME_SOURCES
 	${PROJECT_SOURCE_DIR}/main.cpp
 
+    ${PROJECT_SOURCE_DIR}/src/types/actions/action.cpp
+    ${PROJECT_SOURCE_DIR}/src/types/actions/attack.cpp
+    ${PROJECT_SOURCE_DIR}/src/types/actions/heal.cpp
     ${PROJECT_SOURCE_DIR}/src/types/character.cpp
 
     ${PROJECT_SOURCE_DIR}/src/core/game.cpp
@@ -19,7 +22,9 @@ set(GAME_HEADERS
     ${PROJECT_SOURCE_DIR}/include/core/game.hpp
     ${PROJECT_SOURCE_DIR}/include/core/file_handler.hpp
 
-	${PROJECT_SOURCE_DIR}/include/types/attack.hpp
+    ${PROJECT_SOURCE_DIR}/include/types/actions/action.hpp
+	${PROJECT_SOURCE_DIR}/include/types/actions/attack.hpp
+    ${PROJECT_SOURCE_DIR}/include/types/actions/heal.hpp
 	${PROJECT_SOURCE_DIR}/include/types/character.hpp
 )
 

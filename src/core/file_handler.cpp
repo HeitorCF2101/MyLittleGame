@@ -33,3 +33,23 @@ Character FileHandler::CreateCharacterFromJson(const json &characterJson) {
 
     return character;
 }
+
+Attack FileHandler::CreateAttackFromJson(const json &attackJson) {
+    Attack attack;
+
+    attack.name = attackJson.at("name").get<std::string>();
+    attack.damage = attackJson.at("damage").get<int>();
+    attack.accuracy = attackJson.at("accuracy").get<int>();
+
+    return attack;
+}
+
+Heal FileHandler::CreateHealFromJson(const json &healJson) {
+    Heal heal;
+
+    heal.name = healJson.at("name").get<std::string>();
+    heal.healAmount = healJson.at("healAmount").get<int>();
+    heal.accuracy = healJson.at("accuracy").get<int>();
+
+    return heal;
+}

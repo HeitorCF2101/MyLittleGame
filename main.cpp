@@ -1,6 +1,6 @@
 #include "core/game.hpp"
 #include "types/character.hpp"
-#include "types/attack.hpp"
+#include "types/actions/attack.hpp"
 #include "core/file_handler.hpp"
 
 #include <iostream>
@@ -30,6 +30,7 @@ int main(){
         }
 
         game.handlePlayerTurn(player_2, player_1);
+        
         if (!player_1.isAlive()) {
             std::cout << player_2.name << " wins!" << std::endl;
             break;

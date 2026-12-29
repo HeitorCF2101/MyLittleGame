@@ -4,7 +4,8 @@
 #include <string>
 #include <thread>
 
-#include "attack.hpp"
+#include "types/actions/attack.hpp"
+#include "types/actions/heal.hpp"
 
 class Character {
     public:

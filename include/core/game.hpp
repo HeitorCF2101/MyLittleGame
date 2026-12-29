@@ -3,8 +3,9 @@
 #include <iostream>
 #include <string>
 
+#include "types/actions/heal.hpp"
+#include "types/actions/attack.hpp"
 #include "types/character.hpp"
-#include "types/attack.hpp"
 
 class Game {
     public:
@@ -20,7 +21,9 @@ class Game {
         void displayMenu();
         void displayCharacterStats(const Character &character);
 
+        Action chooseAction(const Character &attacker);
         Attack chooseAttack(const Character &attacker, Attack p_attack_list[]);
+        Heal chooseHeal(const Character &attacker, Heal p_heal);
 
     public:
         void handlePlayerTurn(Character &attacker, Character &defender);

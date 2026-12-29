@@ -1,25 +1,28 @@
 #include "core/game.hpp"
 #include "core/file_handler.hpp"
 
-#include "types/character.hpp"
-
 #include "third_party/json.hpp"
 
 using json = nlohmann::json;
 
-static Attack attack_list[];
+static Attack attack_list[6]; // Array to hold the attacks loaded from JSON
+static Heal heal; // Variable to hold the heal loaded from JSON
 
 void Game::startGame() {
     isRunning = true;
     std::cout << "Welcome to the Turn-Based Combat Game!" << std::endl;
 
     json attackJson = FileHandler::loadJsonFromFile("data/attacks.json");
+    json healJson = FileHandler::loadJsonFromFile("data/heal.json");
+    
     attack_list[0] = FileHandler::CreateAttackFromJson(attackJson.at("attack_1"));
     attack_list[1] = FileHandler::CreateAttackFromJson(attackJson.at("attack_2"));
     attack_list[2] = FileHandler::CreateAttackFromJson(attackJson.at("attack_3"));
     attack_list[3] = FileHandler::CreateAttackFromJson(attackJson.at("attack_4"));
     attack_list[4] = FileHandler::CreateAttackFromJson(attackJson.at("attack_5"));
     attack_list[5] = FileHandler::CreateAttackFromJson(attackJson.at("attack_6"));
+
+    heal = FileHandler::CreateHealFromJson(healJson.at("heal"));
 
     displayMenu();
 }
@@ -29,7 +32,7 @@ void Game::displayMenu() {
     std::cout << "1. Start Game" << std::endl;
     std::cout << "2. Exit" << std::endl;
 
-    int choice;
+    int choice = 0;
     std::cin >> choice;
 
     switch (choice) {
@@ -46,8 +49,32 @@ void Game::displayMenu() {
     }
 }
 
-Attack Game::chooseAttack(const Character &attacker, Attack p_attack_list[]) {
+Action Game::chooseAction(const Character &attacker) {
+    std::cout << attacker.name << ", choose your action:" << std::endl;
+    std::cout << "1. Attack" << std::endl;
+    std::cout << "2. Heal" << std::endl;
 
+    int choice = 0;
+
+    while (choice < 1 || choice > 2) {
+        std::cout << "Enter the number of your action choice (1-2): ";
+        std::cin >> choice;
+        if (choice < 1 || choice > 2) {
+            std::cout << "Invalid choice. Please choose a number between 1 and 2." << std::endl;
+        }
+        else {
+            if (choice == 1) {
+                return chooseAttack(attacker, attack_list);
+            } else {
+                return chooseHeal(attacker, heal);
+            }
+        }
+    }
+
+    return Action(); // Return an empty action if no valid choice is made (should not happen)
+}
+
+Attack Game::chooseAttack(const Character &attacker, Attack p_attack_list[]) {
     std::cout << attacker.name << ", choose your attack:" << std::endl;
 
     for (int i = 0; i < 3; ++i) {
@@ -63,15 +90,22 @@ Attack Game::chooseAttack(const Character &attacker, Attack p_attack_list[]) {
             std::cout << "Invalid choice. Please choose a number between 1 and 3." << std::endl;
         }
         else {
-            return p_attack_list[choice - 1];
+            return p_attack_list[choice - 1]; // Return the chosen attack
         }
     }
 
-    return {}; // Return an empty attack if no valid choice is made (should not happen)
+    return Attack(); // Return an empty attack if no valid choice is made (should not happen)
 
 }
 
+Heal Game::chooseHeal(const Character &attacker, Heal p_heal) {
+    std::cout << attacker.name << ", you have chosen to heal." << std::endl;
+    std::cout << "Healing Amount: " << p_heal.healAmount << std::endl;
+    return p_heal;
+}
+
 void Game::handlePlayerTurn(Character &attacker, Character &defender) {
+
     if (!attacker.isAlive() || !defender.isAlive()) {
         std::cout << "Game Over!" << std::endl;
         return;
@@ -82,7 +116,24 @@ void Game::handlePlayerTurn(Character &attacker, Character &defender) {
 
     std::cout << attacker.name << "'s turn. Choose an attack:" << std::endl;
 
-    attacker.attack(defender, chooseAttack(attacker, attack_list));
+    Action action = chooseAction(attacker);
+    int choice = 0;
+    std::cin >> choice;
+
+    if(choice == 1){
+        Attack attack = chooseAttack(attacker, attack_list);
+        attacker.attack(defender, attack);
+    } 
+    else if(choice == 2){
+        Heal heal = chooseHeal(attacker, heal);
+        attacker.heal(heal.healAmount);
+    } 
+    else {
+        std::cout << "Invalid choice. Turn skipped." << std::endl;
+    }
+
+    return;
+
 }
 
 void Game::displayCharacterStats(const Character &character) {

@@ -1,0 +1,7 @@
+{
+    "heal": {
+        "name": "Heal",
+        "accuracy": 100,
+        "healAmount": 20
+    }
+}

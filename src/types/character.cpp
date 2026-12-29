@@ -26,3 +26,8 @@ void Character::takeDamage(int damage) {
     }
     std::cout << name << " takes " << damage << " damage! Remaining health: " << health << std::endl;
 }
+
+void Character::heal(int amount) {
+    health += amount;
+    std::cout << name << " heals for " << amount << " health! Current health: " << health << std::endl;
+}
