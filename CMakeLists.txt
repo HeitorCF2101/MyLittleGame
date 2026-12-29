@@ -28,4 +28,12 @@ add_executable(MyGame
     ${GAME_HEADERS}
 )
 
-target_include_directories(MyGame PRIVATE "${PROJECT_SOURCE_DIR}/include")
+target_include_directories(MyGame PRIVATE 
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+add_custom_command(
+    TARGET MyGame POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${PROJECT_SOURCE_DIR}/data $<TARGET_FILE_DIR:MyGame>/data
+)

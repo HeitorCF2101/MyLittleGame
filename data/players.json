@@ -1,12 +1,12 @@
 {
-    "player1": {
+    "player_1": {
         "name": "Player 1",
         "sprite": "(o-o)",
         "health": 100
         
     },
 
-    "player2": {
+    "player_2": {
         "name": "Player 2",
         "sprite": "(*-*)",
         "health": 100

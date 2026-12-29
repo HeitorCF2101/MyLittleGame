@@ -30,6 +30,11 @@ void Game::displayMenu() {
     }
 }
 
+Attack Game::chooseAttack(const Character &attacker) {
+    // For simplicity, we will use a single attack for now
+    return {"Basic Attack", 10, 80}; // Example attack
+}
+
 void Game::handlePlayerTurn(Character &attacker, Character &defender) {
     if (!attacker.isAlive() || !defender.isAlive()) {
         std::cout << "Game Over!" << std::endl;
@@ -41,9 +46,7 @@ void Game::handlePlayerTurn(Character &attacker, Character &defender) {
 
     std::cout << attacker.name << "'s turn. Choose an attack:" << std::endl;
 
-    // For simplicity, we will use a single attack for now
-    Attack basicAttack("Basic Attack", 10);
-    attacker.attack(defender, basicAttack);
+    attacker.attack(defender, chooseAttack(attacker));
 }
 
 void Game::displayCharacterStats(const Character &character) {
