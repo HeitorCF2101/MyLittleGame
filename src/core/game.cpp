@@ -106,6 +106,8 @@ Heal Game::chooseHeal(const Character &attacker, Heal p_heal) {
 
 void Game::handlePlayerTurn(Character &attacker, Character &defender) {
 
+    system("clear"); // Clear the console screen (works on Unix-like systems)
+
     if (!attacker.isAlive() || !defender.isAlive()) {
         std::cout << "Game Over!" << std::endl;
         return;
@@ -117,19 +119,14 @@ void Game::handlePlayerTurn(Character &attacker, Character &defender) {
     std::cout << attacker.name << "'s turn. Choose an attack:" << std::endl;
 
     Action action = chooseAction(attacker);
-    int choice = 0;
-    std::cin >> choice;
-
-    if(choice == 1){
-        Attack attack = chooseAttack(attacker, attack_list);
-        attacker.attack(defender, attack);
-    } 
-    else if(choice == 2){
-        Heal heal = chooseHeal(attacker, heal);
+    
+    if(action.name == "Heal") {
         attacker.heal(heal.healAmount);
+        std::cout << attacker.name << " healed for " << heal.healAmount << " health!" << std::endl;
     } 
     else {
-        std::cout << "Invalid choice. Turn skipped." << std::endl;
+        Attack attack = Attack(action.name, action.accuracy, attack_list[0].damage);
+        attacker.attack(defender, attack);
     }
 
     return;
