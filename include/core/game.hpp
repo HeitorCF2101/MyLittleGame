@@ -20,7 +20,7 @@ class Game {
         void displayMenu();
         void displayCharacterStats(const Character &character);
 
-        Attack chooseAttack(const Character &attacker);
+        Attack chooseAttack(const Character &attacker, Attack p_attack_list[]);
 
     public:
         void handlePlayerTurn(Character &attacker, Character &defender);
