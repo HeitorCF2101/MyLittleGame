@@ -1,5 +1,7 @@
 #include "types/character.hpp"
 
+#include <random>
+
 Character::Character(const std::string &characterName, const std::string &characterSprite, int characterHealth)
     : name(characterName), sprite(characterSprite), health(characterHealth) {
 }
@@ -16,6 +18,15 @@ void Character::renderCharacter() {
 
 void Character::attack(Character &target, const Attack &attack) {
     std::cout << name << " attacks " << target.name << " with " << attack.name << "!" << std::endl;
+
+    static std::mt19937 generator(std::random_device{}());
+    std::uniform_int_distribution<int> roll(1, 100);
+
+    if (roll(generator) > attack.accuracy) {
+        std::cout << name << "'s attack missed!" << std::endl;
+        return;
+    }
+
     target.takeDamage(attack.damage);
 }
 
