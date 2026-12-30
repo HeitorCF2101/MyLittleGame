@@ -49,7 +49,7 @@ void Game::displayMenu() {
     }
 }
 
-Action Game::chooseAction(const Character &attacker) {
+ActionChoice Game::chooseAction(const Character &attacker) {
     std::cout << attacker.name << ", choose your action:" << std::endl;
     std::cout << "1. Attack" << std::endl;
     std::cout << "2. Heal" << std::endl;
@@ -71,7 +71,7 @@ Action Game::chooseAction(const Character &attacker) {
         }
     }
 
-    return Action(); // Return an empty action if no valid choice is made (should not happen)
+    return ActionChoice(); // Return an empty action choice if no valid choice is made (should not happen)
 }
 
 Attack Game::chooseAttack(const Character &attacker, Attack p_attack_list[]) {
@@ -118,16 +118,18 @@ void Game::handlePlayerTurn(Character &attacker, Character &defender) {
 
     std::cout << attacker.name << "'s turn. Choose an attack:" << std::endl;
 
-    Action action = chooseAction(attacker);
+    ActionChoice action = chooseAction(attacker);
     
-    if(action.name == "Heal") {
-        attacker.heal(heal.healAmount);
-        std::cout << attacker.name << " healed for " << heal.healAmount << " health!" << std::endl;
-    } 
-    else {
-        Attack attack = Attack(action.name, action.accuracy, attack_list[0].damage);
-        attacker.attack(defender, attack);
-    }
+    std::visit([&](const auto& selected) {
+        using T = std::decay_t<decltype(selected)>;
+
+        if constexpr (std::is_same_v<T, Heal>) {
+            attacker.heal(selected.healAmount);
+            std::cout << attacker.name << " healed for " << selected.healAmount << " health!" << std::endl;
+        } else {
+            attacker.attack(defender, selected);
+        }
+    }, action);
 
     return;
 
