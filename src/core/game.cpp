@@ -136,5 +136,6 @@ void Game::handlePlayerTurn(Character &attacker, Character &defender) {
 }
 
 void Game::displayCharacterStats(const Character &character) {
-    std::cout << character.name << " - Health: " << character.health << std::endl;
+    std::cout << character.name << " - Health: " << character.health << "\n";
+    std::cout << character.sprite << "\n";
 }

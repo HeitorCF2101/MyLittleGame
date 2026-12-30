@@ -32,9 +32,11 @@ void Character::attack(Character &target, const Attack &attack) {
 
 void Character::takeDamage(int damage) {
     health -= damage;
+
     if (health < 0) {
         health = 0;
     }
+    
     std::cout << name << " takes " << damage << " damage! Remaining health: " << health << std::endl;
 }
 
